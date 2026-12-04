@@ -1,5 +1,6 @@
 import PageHero from '@/components/PageHero';
 import styles from './page.module.css';
+import ContactForm from './ContactForm';
 
 export default function ContactPage() {
   return (
@@ -31,35 +32,7 @@ export default function ContactPage() {
             </div>
 
             <div className={styles.formSection}>
-              <form className={styles.form}>
-                <div className={styles.formGroup}>
-                  <label htmlFor="name">Name</label>
-                  <input type="text" id="name" name="name" required />
-                </div>
-                
-                <div className={styles.formGroup}>
-                  <label htmlFor="email">Email</label>
-                  <input type="email" id="email" name="email" required />
-                </div>
-                
-                <div className={styles.formGroup}>
-                  <label htmlFor="subject">Subject</label>
-                  <select id="subject" name="subject" className={styles.select} required>
-                    <option value="">Select a topic...</option>
-                    <option value="course_question">Course Question</option>
-                    <option value="technical_support">Technical Support</option>
-                    <option value="billing">Billing Inquiry</option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
-                
-                <div className={styles.formGroup}>
-                  <label htmlFor="message">Message</label>
-                  <textarea id="message" name="message" rows={5} required></textarea>
-                </div>
-
-                <button type="submit" className="button button-primary">Send Message</button>
-              </form>
+              <ContactForm />
             </div>
           </div>
         </div>

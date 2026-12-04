@@ -56,7 +56,12 @@ export async function POST(request: Request) {
       sendAdminNotification(name, trimmedEmail, selectedCourseId).catch(console.error);
     }
 
-    return NextResponse.json(user);
+    return NextResponse.json({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    });
   } catch (error: any) {
     console.log('REGISTRATION_ERROR', error);
     return new NextResponse(error instanceof Error ? error.message : String(error), { status: 500 });

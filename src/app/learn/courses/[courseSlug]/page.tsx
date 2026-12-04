@@ -29,21 +29,14 @@ export default async function CourseOverview({ params }: Props) {
       <div className={styles.header}>
         <Link href="/learn" className={styles.backLink}>← Back to Dashboard</Link>
         <h1>{course.title}</h1>
-        <p className={styles.description}>Welcome to the course! Below is your syllabus and current progress.</p>
-        
-        <div className={styles.progressSection}>
-          <div className={styles.progressHeader}>
-            <span>Your Progress</span>
-            <span className={styles.progressPercentage}>0% Complete</span>
-          </div>
-          <div className={styles.progressBar}>
-            <div className={styles.progressFill} style={{ width: '0%' }}></div>
-          </div>
-        </div>
+        <p className={styles.description}>Welcome to the course! Below is the syllabus as published by the Academy. Your personal progress is tracked on your dashboard and progress pages.</p>
       </div>
 
       <div className={styles.modules}>
         <h2>Course Modules</h2>
+        {course.modules.length === 0 ? (
+          <p>The module outline for this course has not been published here yet. Please check back, or contact the Academy for the current syllabus.</p>
+        ) : (
         <div className={styles.moduleList}>
           {course.modules.map((mod, index) => (
             <div key={mod.id} className={styles.moduleCard}>
@@ -63,6 +56,7 @@ export default async function CourseOverview({ params }: Props) {
             </div>
           ))}
         </div>
+        )}
       </div>
     </div>
   );

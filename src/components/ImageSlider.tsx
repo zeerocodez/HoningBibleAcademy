@@ -30,7 +30,7 @@ export default function ImageSlider() {
         >
           <Image 
             src={img} 
-            alt="Students at Honing Bible Academy" 
+            alt="Students studying Scripture together"
             fill 
             style={{ objectFit: 'cover' }} 
             priority={index === 0} 

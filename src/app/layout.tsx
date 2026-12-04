@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Honing Bible Academy',
     description: 'Equipping for Sound Biblical Insight, Effective Ministry, Leadership and Scholarship.',
-    url: 'https://honingbibleacademy.com', // Replace with actual URL
+    url: 'https://www.honingbibleacademy.org.ng',
     siteName: 'Honing Bible Academy',
     images: [
       {
-        url: 'https://honingbibleacademy.com/rod-long-DRgrzQQsJDA-unsplash.jpg', // Beautiful image for link preview
+        url: 'https://www.honingbibleacademy.org.ng/rod-long-DRgrzQQsJDA-unsplash.jpg',
         width: 1200,
         height: 630,
         alt: 'Honing Bible Academy',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Honing Bible Academy',
     description: 'Equipping for Sound Biblical Insight and Effective Ministry.',
-    images: ['https://honingbibleacademy.com/rod-long-DRgrzQQsJDA-unsplash.jpg'],
+    images: ['https://www.honingbibleacademy.org.ng/rod-long-DRgrzQQsJDA-unsplash.jpg'],
   },
 };
 

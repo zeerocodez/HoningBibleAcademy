@@ -1,11 +1,17 @@
 import Link from 'next/link';
+import { getServerSession } from 'next-auth/next';
+import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import styles from './layout.module.css';
+import SignOutButton from './SignOutButton';
 
-export default function LearnLayout({
+export default async function LearnLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const session = await getServerSession(authOptions);
+  const displayName = session?.user?.name || session?.user?.email || 'Student';
+
   return (
     <div className={styles.lmsLayout}>
       {/* LMS Sidebar */}
@@ -17,13 +23,12 @@ export default function LearnLayout({
         </div>
         <nav className={styles.nav}>
           <Link href="/learn" className={styles.navLink}>Dashboard</Link>
-          <Link href="/learn/courses" className={styles.navLink}>My Courses</Link>
-          <Link href="/learn/journal" className={styles.navLink}>Learning Journal</Link>
           <Link href="/learn/progress" className={styles.navLink}>Progress</Link>
+          <Link href="/learn/journal" className={styles.navLink}>Learning Journal</Link>
         </nav>
         <div className={styles.sidebarFooter}>
           <Link href="/account" className={styles.navLink}>Account</Link>
-          <button className={styles.signOutButton}>Sign Out</button>
+          <SignOutButton />
         </div>
       </aside>
 
@@ -34,7 +39,7 @@ export default function LearnLayout({
              {/* Mobile menu toggle would go here */}
           </div>
           <div className={styles.topbarRight}>
-            <span className={styles.welcome}>Welcome back, Student</span>
+            <span className={styles.welcome}>Welcome back, {displayName}</span>
             <Link href="/" className={styles.returnLink}>Return to Public Site</Link>
           </div>
         </header>

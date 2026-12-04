@@ -6,9 +6,11 @@ import AnimatedSection from '@/components/AnimatedSection';
 import ImageSlider from '@/components/ImageSlider';
 import Testimonials from '@/components/Testimonials';
 import { APPLICATION_FORM_URL } from '@/lib/constants';
+import { DEFAULT_EBOOKS } from '@/lib/default-ebooks';
 
 export default function Home() {
   const mainCourse = courses[0]; // The Biblical Narrative
+  const freeEbook = DEFAULT_EBOOKS.find((book) => book.id === 'ebook-2'); // "Do You Understand What You Are Reading?"
 
   return (
       <main className={styles.main}>
@@ -286,12 +288,17 @@ export default function Home() {
                 <p>Not ready to enroll yet? Start your journey by downloading our free comprehensive guide.</p>
                 <div className={styles.leadMagnetFormBox}>
                   <h3>Get the Free e-Book: <br/><em>Do You Understand What You Are Reading? A Journey to Biblical Insight</em></h3>
-                  <form className={styles.leadMagnetForm}>
-                    <input type="text" placeholder="Your Name" required className={styles.inputField} />
-                    <input type="email" placeholder="Your Email Address" required className={styles.inputField} />
-                    <button type="submit" className="button button-primary">Download Free e-Book</button>
-                  </form>
-                  <p className={styles.leadMagnetDisclaimer}>Plus, receive our weekly devotional newsletter. Unsubscribe at any time.</p>
+                  {freeEbook && (
+                    <a
+                      href={freeEbook.fileUrl}
+                      download
+                      className="button button-primary"
+                      style={{ display: 'inline-block', textAlign: 'center' }}
+                    >
+                      Download Free e-Book (PDF)
+                    </a>
+                  )}
+                  <p className={styles.leadMagnetDisclaimer}>Written by the Academy&apos;s founder, Dr. Clifford Stephen. Free to download and share.</p>
                 </div>
               </div>
             </div>
