@@ -1,13 +1,7 @@
 import Link from 'next/link';
-import { courses } from '@/lib/courses';
+import { notFound } from 'next/navigation';
+import { getCourseBySlug } from '@/lib/courses';
 import styles from './page.module.css';
-
-export function generateStaticParams() {
-  return courses.map((course) => ({
-    courseSlug: course.slug,
-    lessonSlug: 'intro-to-bibliology',
-  }));
-}
 
 interface Props {
   params: Promise<{
@@ -17,70 +11,41 @@ interface Props {
 }
 
 export default async function LessonPlayer({ params }: Props) {
-  // In a real app, fetch lesson data from database based on slugs
-  
+  const { courseSlug, lessonSlug } = await params;
+  const normalizedSlug = courseSlug === 'certificate-in-biblical-studies' ? 'cert-biblical-studies' : courseSlug;
+  const course = getCourseBySlug(normalizedSlug);
+
+  if (!course) {
+    notFound();
+  }
+
+  // Lessons are addressed as "lesson-<moduleId>" from the course syllabus.
+  const moduleId = lessonSlug.replace(/^lesson-/, '');
+  const mod = course.modules.find((m) => m.id === moduleId);
+
+  if (!mod) {
+    notFound();
+  }
+
   return (
     <div className={styles.lessonLayout}>
       <div className={styles.mainPlayer}>
         <div className={styles.header}>
-          <Link href={`/learn`} className={styles.backLink}>
-            ← Back to Dashboard
+          <Link href={`/learn/courses/${course.slug}`} className={styles.backLink}>
+            ← Back to Course
           </Link>
-          <h1 className={styles.lessonTitle}>Module 1: Introduction to Bibliology</h1>
-        </div>
-
-        {/* Video Player Placeholder */}
-        <div className={styles.videoContainer}>
-          <div className={styles.videoPlaceholder}>
-            <span className={styles.playIcon}>▶</span>
-            <span>Video Content (Protected)</span>
-          </div>
-        </div>
-
-        {/* Lesson Controls & Content */}
-        <div className={styles.lessonControls}>
-          <button className="button button-secondary">← Previous Lesson</button>
-          <button className="button button-primary">Mark as Complete & Continue →</button>
+          <h1 className={styles.lessonTitle}>{mod.title}</h1>
         </div>
 
         <div className={styles.lessonContent}>
-          <h2>Lesson Notes</h2>
+          <h2>About This Module</h2>
+          <p>{mod.description}</p>
           <p>
-            The study of Bibliology involves understanding how the Bible was written, 
-            transmitted, and canonized. In this lesson, we explore the divine inspiration 
-            of Scripture and what it means for the Bible to be our ultimate authority.
+            Lesson materials for this module are not available in the portal yet.
+            Please contact the Academy if you need access to this module&apos;s materials.
           </p>
-          <h3>Key Scripture References</h3>
-          <ul>
-            <li><strong>2 Timothy 3:16-17:</strong> All Scripture is breathed out by God...</li>
-            <li><strong>2 Peter 1:20-21:</strong> No prophecy of Scripture comes from someone's own interpretation...</li>
-          </ul>
         </div>
       </div>
-
-      <aside className={styles.lessonSidebar}>
-        <h3>Course Modules</h3>
-        <ul className={styles.moduleList}>
-          <li className={styles.moduleItemActive}>
-            <div className={styles.moduleIcon}>✓</div>
-            <span>1. Introduction to Bibliology</span>
-          </li>
-          <li className={styles.moduleItem}>
-            <div className={styles.moduleIconCircle}></div>
-            <span>2. The Nature of Inspiration</span>
-          </li>
-          <li className={styles.moduleItem}>
-            <div className={styles.moduleIconCircle}></div>
-            <span>3. Canonization</span>
-          </li>
-        </ul>
-
-        <div className={styles.resources}>
-          <h3>Downloads</h3>
-          <button className={styles.resourceLink}>📄 Lesson Handout (PDF)</button>
-          <button className={styles.resourceLink}>📝 Reflection Questions</button>
-        </div>
-      </aside>
     </div>
   );
 }

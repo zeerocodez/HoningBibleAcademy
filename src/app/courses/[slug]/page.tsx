@@ -56,6 +56,9 @@ export default async function CourseDetail({ params }: Props) {
 
         <div className={styles.curriculum}>
           <h2>Course Curriculum</h2>
+          {course.modules.length === 0 ? (
+            <p>The module outline for this course has not been published here yet. Please contact the Academy for the current syllabus.</p>
+          ) : (
           <div className={styles.moduleList}>
             {course.modules.map((mod, index) => (
               <div key={mod.id} className={styles.moduleCard}>
@@ -67,6 +70,7 @@ export default async function CourseDetail({ params }: Props) {
               </div>
             ))}
           </div>
+          )}
         </div>
       </main>
     </>
