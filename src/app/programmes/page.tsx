@@ -173,7 +173,7 @@ export default function Programmes() {
             <div className={styles.awardCard}>
               <div className={styles.awardIcon}>📜</div>
               <div className={styles.awardContent}>
-                <h3>4. Distinguish Christian Rabbi Award</h3>
+                <h3>4. Distinguished Christian Rabbi Award</h3>
                 <p>Recognize and honour exceptional biblical teachers and scholars.</p>
               </div>
             </div>
