@@ -32,6 +32,28 @@ export async function sendWelcomeEmail(to: string, name: string) {
   }
 }
 
+export async function sendContactMessage(sender: { name: string; email: string; subject: string; message: string }) {
+  // Unlike the notification helpers above, this throws on failure so the
+  // contact form can honestly report when a message could not be delivered.
+  await transporter.sendMail({
+    from: `"Honing Bible Academy Website" <${process.env.EMAIL_USER || 'admin@honingbibleacademy.com'}>`,
+    to: 'support@honingbibleacademy.org.ng',
+    replyTo: sender.email,
+    subject: `Website Contact: ${sender.subject}`,
+    html: `
+      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+        <h2>New message from the website contact form</h2>
+        <ul>
+          <li><strong>Name:</strong> ${sender.name}</li>
+          <li><strong>Email:</strong> ${sender.email}</li>
+          <li><strong>Topic:</strong> ${sender.subject}</li>
+        </ul>
+        <p style="white-space: pre-wrap;">${sender.message}</p>
+      </div>
+    `,
+  });
+}
+
 export async function sendAdminNotification(newUserName: string, newUserEmail: string, courseId: string) {
   const adminEmail = 'zeerocodes@gmail.com'; // Primary admin email
   try {
