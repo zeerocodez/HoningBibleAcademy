@@ -7,6 +7,7 @@ import ImageSlider from '@/components/ImageSlider';
 import Testimonials from '@/components/Testimonials';
 import { APPLICATION_FORM_URL } from '@/lib/constants';
 import { DEFAULT_EBOOKS } from '@/lib/default-ebooks';
+import AdmissionsFliers from '@/components/AdmissionsFliers';
 
 export default function Home() {
   const mainCourse = courses[0]; // The Biblical Narrative
@@ -70,6 +71,8 @@ export default function Home() {
             <ImageSlider />
           </AnimatedSection>
         </section>
+
+        <AdmissionsFliers />
 
         {/* Benefits Section */}
         <AnimatedSection className={`section ${styles.benefits}`}>
