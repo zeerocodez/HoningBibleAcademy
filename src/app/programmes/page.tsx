@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styles from './page.module.css';
 import { APPLICATION_FORM_URL } from '@/lib/constants';
+import TuitionPricing from '@/components/TuitionPricing';
 
 export default function Programmes() {
   return (
@@ -218,6 +219,7 @@ export default function Programmes() {
           </div>
         </section>
       </div>
+          <TuitionPricing />
     </main>
   );
 }

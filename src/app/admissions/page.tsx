@@ -3,12 +3,14 @@ import styles from './page.module.css';
 import Link from 'next/link';
 import { APPLICATION_FORM_URL } from '@/lib/constants';
 import AdmissionsFliers from '@/components/AdmissionsFliers';
+import TuitionPricing from '@/components/TuitionPricing';
 
 export default function Admissions() {
   return (
     <>
       <PageHero title="Admissions System" imageSrc="/rod-long-DRgrzQQsJDA-unsplash.jpg" />
       <AdmissionsFliers />
+      <TuitionPricing />
       <main className={styles.main}>
         <div className="container" style={{ marginTop: '2rem' }}>
         
