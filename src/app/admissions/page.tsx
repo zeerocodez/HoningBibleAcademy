@@ -38,7 +38,7 @@ export default function Admissions() {
           <div className={styles.step}>
             <div className={styles.stepNum}>5</div>
             <h3>Submit</h3>
-            <p>Pay application fees and finalize.</p>
+            <p>Application fee is FREE — submit and finalize.</p>
           </div>
           <div className={styles.step}>
             <div className={styles.stepNum}>6</div>

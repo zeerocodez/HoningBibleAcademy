@@ -15,7 +15,7 @@ export default function TuitionPricing() {
           <span className={styles.eyebrow}>Tuition</span>
           <h2 id="tuition-heading" className={styles.title}>Programme Fees</h2>
           <p className={styles.subtitle}>
-            Register within one month and receive a <strong>20% tuition discount</strong>.
+            <strong>Application fee: FREE.</strong> Register within one month and receive a <strong>20% tuition discount</strong>.
           </p>
         </div>
         <div className={styles.grid}>
@@ -41,7 +41,7 @@ export default function TuitionPricing() {
           ))}
         </div>
         <p className={styles.footnote}>
-          20% discount applies when you register within one month. Fees shown in Nigerian naira (₦).
+          Application fee is free. 20% discount applies when you register within one month. Fees shown in Nigerian naira (₦).
         </p>
       </div>
     </section>

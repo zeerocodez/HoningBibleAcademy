@@ -26,7 +26,7 @@ export default function AdmissionsFliers() {
           <h2 id="admissions-fliers-heading" className={styles.title}>Admissions Now Open</h2>
           <p className={styles.subtitle}>
             Earn your theological degree online from the comfort of your home —
-            Bachelor’s, Master’s and Doctoral programmes. Tap a flier to apply.
+            Bachelor’s, Master’s and Doctoral programmes. <strong>Application fee is FREE.</strong> Tap a flier to apply.
           </p>
         </div>
         <div className={styles.grid}>
