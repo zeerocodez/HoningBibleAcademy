@@ -13,6 +13,13 @@ export interface Graduate {
  */
 export const GRADUATES: Graduate[] = [
   {
+    name: 'Emmanuel Effiong',
+    certificateNumber: 'HBA/DIP/26/0300',
+    award: 'Diploma',
+    programme: 'Christian Ministry and Leadership',
+    dateAwarded: '3 December 2026',
+  },
+  {
     name: 'Blessing Pius Stephen',
     certificateNumber: 'HBA/DIP/26/030',
     award: 'Diploma',
