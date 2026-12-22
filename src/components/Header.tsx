@@ -40,6 +40,7 @@ export default function Header() {
           <Link href="/admissions" className={styles.link} onClick={() => setIsMenuOpen(false)}>ADMISSIONS</Link>
           <Link href="/learning" className={styles.link} onClick={() => setIsMenuOpen(false)}>LEARNING</Link>
           <Link href="/faculty" className={styles.link} onClick={() => setIsMenuOpen(false)}>FACULTY</Link>
+          <Link href="/graduates" className={styles.link} onClick={() => setIsMenuOpen(false)}>GRADUATES</Link>
           <Link href="/events" className={styles.link} onClick={() => setIsMenuOpen(false)}>EVENTS</Link>
           <Link href="/contact" className={styles.link} onClick={() => setIsMenuOpen(false)}>CONTACT</Link>
           {isAdmin ? (

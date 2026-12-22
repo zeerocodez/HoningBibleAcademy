@@ -24,6 +24,7 @@ export default function Footer() {
             <Link href="/admissions" style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: '500' }}>Admissions</Link>
             <a href={APPLICATION_FORM_URL} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: '600' }}>Online Application ↗</a>
             <Link href="/programmes" style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: '500' }}>Programmes</Link>
+            <Link href="/graduates" style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: '500' }}>Graduates &amp; Verification</Link>
             <Link href="/contact" style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: '500' }}>Contact Us</Link>
           </div>
         </div>
